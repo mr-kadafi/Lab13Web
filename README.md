@@ -147,9 +147,9 @@ Evaluasi usability dilakukan terhadap tiga responden. Setiap responden diminta m
 
 | Responden | Hasil Penilaian |
 |---|---|
-| Responden 1 | Baik |
-| Responden 2 | Baik |
-| Responden 3 | Baik |
+| Responden 1 | Sangat Baik |
+| Responden 2 | Sangat Baik |
+| Responden 3 | Sangat Baik |
 
 Berdasarkan hasil evaluasi, ketiga responden memberikan penilaian baik. Hal ini menunjukkan bahwa aplikasi cukup mudah digunakan, memiliki navigasi yang jelas, serta fitur yang dapat dipahami oleh pengguna.
 
