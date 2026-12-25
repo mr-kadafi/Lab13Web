@@ -168,7 +168,3 @@ Berdasarkan seluruh pengujian, aplikasi telah berjalan sesuai dengan kebutuhan f
 ## 8. Kesimpulan
 
 Praktikum 13 telah dilaksanakan dengan melakukan pengujian fungsional, debugging, audit performa, dan evaluasi usability terhadap Aplikasi Manajemen Data Artikel. Hasil pengujian menunjukkan bahwa seluruh test case berhasil, tidak ditemukan kesalahan pada proses debugging, serta diperoleh rata-rata skor Performance Lighthouse sebesar 99/100. Evaluasi terhadap tiga responden juga menunjukkan hasil penilaian baik. Dengan demikian, aplikasi telah berjalan dengan baik berdasarkan pengujian yang dilakukan.
-
----
-
-**Catatan:** Seluruh bukti pengujian berupa screenshot disimpan dalam folder `screenshots/` dan digunakan sebagai dokumentasi pendukung Praktikum 13.
