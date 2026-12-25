@@ -204,7 +204,7 @@ Menambahkan method `getConnection()` pada class Database untuk menyediakan akses
 
 **3.2 Membuat Endpoint API**
 
-Membuat file `api/artikel-list.php` untuk mengambil data artikel dari database. Endpoint ini menerima parameter pencarian (`q`) dan halaman (`page`), kemudian mengirimkan hasil dalam format JSON.
+Membuat file `api/artikel-list.php` untuk mengambil data artikel dari database. Endpoint menerima parameter pencarian (`q`) dan halaman (`page`), kemudian mengirimkan hasil dalam format JSON.
 
 Implementasi menggunakan prepared statement untuk menangani pencarian dan pagination. Jumlah data dibatasi maksimal 10 artikel per halaman dengan menggunakan SQL `LIMIT` dan `OFFSET`.
 
@@ -234,9 +234,63 @@ Menambahkan pengaturan CSS pada `assets/css/style.css` untuk mengatur tampilan k
 
 ### 5. Pengujian Fitur Pagination dan Pencarian AJAX
 
-Pengujian dilakukan untuk memastikan seluruh fitur berjalan sesuai kebutuhan. Berikut dokumentasi setiap skenario pengujian.
+Pengujian dilakukan untuk memastikan seluruh fitur berjalan sesuai kebutuhan.
 
-| ID | Skenario Pengujian | Hasil yang Diharapkan | Status |
+**AJ-01 — Halaman Pertama**
+
+Membuka halaman daftar artikel. Maksimal 10 artikel ditampilkan dengan informasi halaman yang benar.
+
+![AJ-01 Halaman Pertama](screenshots/AJ-01_halaman_pertama.png)
+
+**AJ-02 — Halaman Berikutnya**
+
+Klik tombol halaman berikutnya. Data berubah ke halaman selanjutnya tanpa reload penuh.
+
+![AJ-02 Halaman Berikutnya](screenshots/AJ-02_halaman_berikutnya.png)
+
+**AJ-03 — Halaman Sebelumnya**
+
+Klik tombol halaman sebelumnya. Sistem kembali menampilkan data dari halaman sebelumnya.
+
+![AJ-03 Halaman Sebelumnya](screenshots/AJ-03_halaman_sebelumnya.png)
+
+**AJ-04 — Pencarian Cocok**
+
+Memasukkan kata kunci yang terdapat pada judul artikel. Sistem hanya menampilkan artikel yang sesuai dengan kata kunci.
+
+![AJ-04 Pencarian Cocok](screenshots/AJ-04_pencarian_cocok.png)
+
+Dokumentasi tambahan hasil pencarian:
+
+![AJ-04 Pencarian Cocok Tambahan](screenshots/AJ-04_pencarian_cocok_1.png)
+
+**AJ-05 — Pencarian Tidak Cocok**
+
+Memasukkan kata kunci yang tidak tersedia. Sistem menampilkan pesan bahwa data artikel tidak ditemukan.
+
+![AJ-05 Pencarian Tidak Cocok](screenshots/AJ-05_pencarian_tidak_cocok.png)
+
+**AJ-06 — Pencarian Saat di Halaman Akhir**
+
+Melakukan pencarian ketika berada di halaman terakhir. Sistem mengembalikan hasil pencarian mulai dari halaman pertama.
+
+![AJ-06 Pencarian Halaman Akhir](screenshots/AJ-06_pencarian_halaman_akhir.png)
+
+**AJ-07 — Input Kosong**
+
+Menghapus kata kunci pencarian. Sistem menampilkan kembali seluruh artikel beserta pagination.
+
+![AJ-07 Input Kosong](screenshots/AJ-07_input_kosong.png)
+
+**AJ-08 — Request Gagal**
+
+Menguji ketika endpoint tidak dapat diakses. Sistem menampilkan pesan kegagalan dan aplikasi tetap berjalan tanpa crash.
+
+![AJ-08 Request Gagal](screenshots/AJ-08_request_gagal.png)
+
+### 6. Tabel Hasil Pengujian
+
+| ID | Skenario Pengujian | Hasil | Status |
 |---|---|---|---|
 | AJ-01 | Halaman pertama | Maksimal 10 artikel ditampilkan dengan informasi halaman yang benar. | PASS |
 | AJ-02 | Halaman berikutnya | Data berpindah tanpa memuat ulang seluruh halaman. | PASS |
@@ -246,22 +300,6 @@ Pengujian dilakukan untuk memastikan seluruh fitur berjalan sesuai kebutuhan. Be
 | AJ-06 | Pencarian saat di halaman akhir | Hasil pencarian dimulai kembali dari halaman pertama. | PASS |
 | AJ-07 | Input kosong | Seluruh artikel ditampilkan kembali dengan pagination. | PASS |
 | AJ-08 | Request gagal | Pesan kegagalan ditampilkan dan aplikasi tetap berjalan. | PASS |
-
-### 6. Dokumentasi Screenshot
-
-Seluruh hasil pengujian didokumentasikan melalui screenshot berikut:
-
-| ID | Nama File Screenshot | Keterangan |
-|---|---|---|
-| AJ-01 | `AJ-01_halaman_pertama.png` | Tampilan halaman pertama dengan maksimal 10 artikel. |
-| AJ-02 | `AJ-02_halaman_berikutnya.png` | Perpindahan ke halaman berikutnya. |
-| AJ-03 | `AJ-03_halaman_sebelumnya.png` | Perpindahan ke halaman sebelumnya. |
-| AJ-04 | `AJ-04_pencarian_cocok.png` | Hasil pencarian artikel yang sesuai. |
-| AJ-04 | `AJ-04_pencarian_cocok_1.png` | Dokumentasi tambahan hasil pencarian yang sesuai. |
-| AJ-05 | `AJ-05_pencarian_tidak_cocok.png` | Tampilan ketika artikel tidak ditemukan. |
-| AJ-06 | `AJ-06_pencarian_halaman_akhir.png` | Pencarian ketika berada di halaman akhir. |
-| AJ-07 | `AJ-07_input_kosong.png` | Tampilan seluruh artikel setelah kolom pencarian dikosongkan. |
-| AJ-08 | `AJ-08_request_gagal.png` | Tampilan pesan ketika request gagal. |
 
 ### 7. Hasil dan Kesimpulan
 
