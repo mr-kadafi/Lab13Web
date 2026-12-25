@@ -168,3 +168,103 @@ Berdasarkan seluruh pengujian, aplikasi telah berjalan sesuai dengan kebutuhan f
 ## 8. Kesimpulan
 
 Praktikum 13 telah dilaksanakan dengan melakukan pengujian fungsional, debugging, audit performa, dan evaluasi usability terhadap Aplikasi Manajemen Data Artikel. Hasil pengujian menunjukkan bahwa seluruh test case berhasil, tidak ditemukan kesalahan pada proses debugging, serta diperoleh rata-rata skor Performance Lighthouse sebesar 99/100. Evaluasi terhadap tiga responden juga menunjukkan hasil penilaian baik. Dengan demikian, aplikasi telah berjalan dengan baik berdasarkan pengujian yang dilakukan.
+
+
+## Materi Tambahan — Pagination dan Pencarian Data Berbasis AJAX
+
+### 1. Tujuan
+
+Materi tambahan ini bertujuan mengimplementasikan fitur pagination dan pencarian data artikel menggunakan AJAX dengan Fetch API. Fitur ini memungkinkan pengguna menampilkan data secara bertahap dan mencari artikel berdasarkan judul tanpa harus memuat ulang seluruh halaman.
+
+### 2. Struktur File
+
+Beberapa file yang ditambahkan dan diperbarui dalam implementasi ini adalah:
+
+```text
+lab10_php_oop/
+├── api/
+│   └── artikel-list.php
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── artikel-list.js
+├── class/
+│   └── Database.php
+└── module/
+    └── artikel/
+        └── index.php
+```
+
+### 3. Implementasi
+
+**3.1 Menambahkan Method pada Database.php**
+
+Menambahkan method `getConnection()` pada class Database untuk menyediakan akses koneksi MySQLi yang digunakan oleh endpoint API.
+
+**3.2 Membuat Endpoint API**
+
+Membuat file `api/artikel-list.php` untuk mengambil data artikel dari database. Endpoint ini menerima parameter pencarian (`q`) dan halaman (`page`), kemudian mengirimkan hasil dalam format JSON.
+
+Implementasi menggunakan prepared statement untuk menangani pencarian dan pagination. Jumlah data dibatasi maksimal 10 artikel per halaman dengan menggunakan SQL `LIMIT` dan `OFFSET`.
+
+**3.3 Membuat JavaScript**
+
+Membuat file `assets/js/artikel-list.js` sebagai implementasi JavaScript untuk mengambil dan menampilkan data artikel menggunakan Fetch API. Implementasi juga menggunakan mekanisme debounce selama 300 milidetik agar pencarian tidak dilakukan pada setiap perubahan karakter secara langsung.
+
+**3.4 Memperbarui Halaman Artikel**
+
+Memperbarui `module/artikel/index.php` dengan menambahkan kolom pencarian, area daftar artikel, informasi halaman, dan tombol pagination. Tampilan artikel tetap menggunakan format card serta mempertahankan tombol tambah artikel.
+
+**3.5 Menambahkan CSS**
+
+Menambahkan pengaturan CSS pada `assets/css/style.css` untuk mengatur tampilan kolom pencarian, informasi pagination, dan tombol navigasi halaman agar sesuai dengan desain aplikasi.
+
+### 4. Fitur yang Diimplementasikan
+
+- Pagination dengan maksimal 10 artikel pada setiap halaman.
+- Navigasi halaman berikutnya dan sebelumnya.
+- Pencarian artikel berdasarkan judul.
+- Pencarian menggunakan AJAX tanpa reload halaman penuh.
+- Debounce selama 300 milidetik.
+- Informasi jumlah artikel dan halaman aktif.
+- Penanganan data kosong dan kegagalan request.
+- Penggunaan `textContent` untuk menampilkan data secara aman.
+- Pemeriksaan autentikasi pada endpoint API.
+
+### 5. Pengujian Fitur Pagination dan Pencarian AJAX
+
+Pengujian dilakukan untuk memastikan seluruh fitur berjalan sesuai kebutuhan. Berikut dokumentasi setiap skenario pengujian.
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan | Status |
+|---|---|---|---|
+| AJ-01 | Halaman pertama | Maksimal 10 artikel ditampilkan dengan informasi halaman yang benar. | PASS |
+| AJ-02 | Halaman berikutnya | Data berpindah tanpa memuat ulang seluruh halaman. | PASS |
+| AJ-03 | Halaman sebelumnya | Data kembali ke halaman sebelumnya. | PASS |
+| AJ-04 | Pencarian cocok | Artikel yang sesuai dengan kata kunci ditampilkan. | PASS |
+| AJ-05 | Pencarian tidak cocok | Pesan data tidak ditemukan ditampilkan. | PASS |
+| AJ-06 | Pencarian saat di halaman akhir | Hasil pencarian dimulai kembali dari halaman pertama. | PASS |
+| AJ-07 | Input kosong | Seluruh artikel ditampilkan kembali dengan pagination. | PASS |
+| AJ-08 | Request gagal | Pesan kegagalan ditampilkan dan aplikasi tetap berjalan. | PASS |
+
+### 6. Dokumentasi Screenshot
+
+Seluruh hasil pengujian didokumentasikan melalui screenshot berikut:
+
+| ID | Nama File Screenshot | Keterangan |
+|---|---|---|
+| AJ-01 | `AJ-01_halaman_pertama.png` | Tampilan halaman pertama dengan maksimal 10 artikel. |
+| AJ-02 | `AJ-02_halaman_berikutnya.png` | Perpindahan ke halaman berikutnya. |
+| AJ-03 | `AJ-03_halaman_sebelumnya.png` | Perpindahan ke halaman sebelumnya. |
+| AJ-04 | `AJ-04_pencarian_cocok.png` | Hasil pencarian artikel yang sesuai. |
+| AJ-04 | `AJ-04_pencarian_cocok_1.png` | Dokumentasi tambahan hasil pencarian yang sesuai. |
+| AJ-05 | `AJ-05_pencarian_tidak_cocok.png` | Tampilan ketika artikel tidak ditemukan. |
+| AJ-06 | `AJ-06_pencarian_halaman_akhir.png` | Pencarian ketika berada di halaman akhir. |
+| AJ-07 | `AJ-07_input_kosong.png` | Tampilan seluruh artikel setelah kolom pencarian dikosongkan. |
+| AJ-08 | `AJ-08_request_gagal.png` | Tampilan pesan ketika request gagal. |
+
+### 7. Hasil dan Kesimpulan
+
+Berdasarkan implementasi dan pengujian yang telah dilakukan, fitur pagination dan pencarian data berbasis AJAX berhasil diterapkan pada aplikasi manajemen data artikel. Seluruh delapan skenario pengujian, mulai dari navigasi halaman, pencarian artikel, penanganan input kosong, hingga kegagalan request, memperoleh status PASS.
+
+Dengan demikian, fitur tambahan ini berhasil meningkatkan kemudahan dalam mengakses dan mencari data artikel. Pengambilan data dilakukan secara dinamis menggunakan Fetch API tanpa perlu memuat ulang seluruh halaman aplikasi.
